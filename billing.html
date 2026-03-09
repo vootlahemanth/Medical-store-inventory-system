@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+
+<!-- CO/FWD Mapping: FWD billing workflow UI. Supports quantity/sold updates used in inventory reports. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Billing - Smart Medical Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body data-page="billing">
+  <!-- CO1 – HTML Structure (Billing Dashboard Layout) -->
+  <div class="dashboard-shell">
+    <!-- CO1 – HTML Navigation -->
+    <aside class="sidebar">
+      <h2><i class="fa-solid fa-prescription-bottle-medical"></i> MedStore</h2>
+      <ul>
+        <li><a href="index.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+        <li><a href="medicines.html"><i class="fa-solid fa-pills"></i> Medicines</a></li>
+        <li class="active"><a href="billing.html"><i class="fa-solid fa-file-invoice-dollar"></i> Billing</a></li>
+        <li><a href="index.html#analyticsSection"><i class="fa-solid fa-chart-column"></i> Analytics</a></li>
+      </ul>
+      <button id="logoutBtn" class="danger-btn">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </aside>
+
+    <!-- CO1 – HTML Semantic Main Billing Area -->
+    <main class="main-content">
+      <!-- CO1 – HTML Layout (Top Header) -->
+      <header class="topbar">
+        <div>
+          <h1>Billing Section</h1>
+          <p class="muted">Create customer bills from available medicines in stock.</p>
+        </div>
+        <div class="user-chip">
+          <i class="fa-solid fa-user-shield"></i>
+          <span id="currentUser">Admin</span>
+        </div>
+      </header>
+
+      <!-- CO1 – HTML Forms -->
+      <section class="panel billing-grid">
+        <div class="bill-form-grid">
+          <h2>New Invoice</h2>
+          <input type="text" id="customerName" placeholder="Customer Name">
+          <select id="medicineSelect"></select>
+          <input type="number" id="billQty" min="1" placeholder="Quantity">
+          <button type="button" id="addBillItemBtn"><i class="fa-solid fa-plus"></i> Add Item</button>
+          <p id="billingMessage" class="muted"></p>
+        </div>
+
+        <div class="bill-summary">
+          <h2>Summary</h2>
+          <p>Subtotal: <strong id="subtotal">Rs 0</strong></p>
+          <p>GST (5%): <strong id="gst">Rs 0</strong></p>
+          <p>Grand Total: <strong id="grandTotal">Rs 0</strong></p>
+          <button type="button" id="checkoutBtn">Complete Bill</button>
+          <button type="button" id="clearBillBtn" class="ghost-btn">Clear</button>
+        </div>
+      </section>
+
+      <!-- CO1 – HTML Table Structure -->
+      <section class="panel">
+        <h2>Current Bill Items</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Medicine</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="billTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CO1 – HTML Table Structure -->
+      <section class="panel">
+        <h2>Recent Bills</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Invoice ID</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="billHistoryBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="auth.js" defer></script>
+  <script src="billing.js" defer></script>
+</body>
+</html>

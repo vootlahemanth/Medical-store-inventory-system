@@ -1,0 +1,42 @@
+﻿<!DOCTYPE html>
+<!-- CO/FWD Mapping: FWD syllabus authentication UI - registration form and localStorage credentials setup. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Smart Medical Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="auth-page" data-page="register">
+  <!-- CO1 – HTML Structure (Authentication Page Layout) -->
+  <main class="auth-shell">
+    <!-- CO1 – HTML Forms (Registration Form) -->
+    <section class="auth-card">
+      <h1><i class="fa-solid fa-notes-medical"></i> Create Account</h1>
+      <p class="muted">Register to start using the dashboard.</p>
+
+      <form id="registerForm" class="auth-form">
+        <label class="input-wrap">
+          <i class="fa-solid fa-user-plus"></i>
+          <input type="text" id="newUsername" placeholder="Choose Username" autocomplete="username" required>
+        </label>
+
+        <label class="input-wrap">
+          <i class="fa-solid fa-key"></i>
+          <input type="password" id="newPassword" placeholder="Choose Password" autocomplete="new-password" required>
+        </label>
+
+        <button type="submit" class="primary-btn">Register</button>
+      </form>
+
+      <p class="auth-link">Already registered? <a href="login.html">Go to login</a></p>
+    </section>
+  </main>
+
+  <script src="auth.js" defer></script>
+</body>
+</html>

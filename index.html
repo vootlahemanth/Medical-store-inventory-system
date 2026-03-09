@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+
+<!-- CO/FWD Mapping: FWD layout/admin dashboard. CO1 hooks: analytics/search/sort controls are connected in main.js. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Medical Store Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body data-page="dashboard">
+  <!-- CO1 – HTML Structure (Dashboard Layout with Sidebar + Main Content) -->
+  <div class="dashboard-shell">
+    <!-- CO1 – HTML Navigation -->
+    <aside class="sidebar">
+      <h2><i class="fa-solid fa-prescription-bottle-medical"></i> MedStore</h2>
+      <ul>
+        <li class="active"><a href="index.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a></li>
+        <li><a href="medicines.html"><i class="fa-solid fa-pills"></i> Medicines</a></li>
+        <li><a href="billing.html"><i class="fa-solid fa-file-invoice-dollar"></i> Billing</a></li>
+        <li><a href="#analyticsSection"><i class="fa-solid fa-chart-column"></i> Analytics</a></li>
+      </ul>
+      <button id="logoutBtn" class="danger-btn">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </button>
+    </aside>
+
+    <!-- CO1 – HTML Semantic Main Dashboard Area -->
+    <main class="main-content">
+      <!-- CO1 – HTML Layout (Top Header) -->
+      <header class="topbar">
+        <div>
+          <h1>Inventory Dashboard</h1>
+          <p class="muted">Track medicine stock and billing operations.</p>
+        </div>
+        <div class="user-chip">
+          <i class="fa-solid fa-user-shield"></i>
+          <span id="currentUser">Admin</span>
+        </div>
+      </header>
+
+      <!-- CO1 – HTML Layout (Quick Action Cards) -->
+      <section class="panel hero-panel">
+        <h2>Quick Access</h2>
+        <div class="quick-links">
+          <a class="quick-link" href="medicines.html"><i class="fa-solid fa-pills"></i><span>Manage Medicines</span></a>
+          <a class="quick-link" href="billing.html"><i class="fa-solid fa-receipt"></i><span>Create Bill</span></a>
+        </div>
+      </section>
+
+      <!-- CO1 – HTML Structure (Statistics Cards) -->
+      <section class="stats-grid">
+        <article class="card">
+          <h3>Total Medicines</h3>
+          <p id="count">0</p>
+        </article>
+        <article class="card">
+          <h3>Inventory Value</h3>
+          <p id="value">Rs 0</p>
+        </article>
+        <article class="card">
+          <h3>Low Stock (&lt; 10)</h3>
+          <p id="low">0</p>
+        </article>
+      </section>
+
+      <!-- CO1 – HTML Structure (Analytics Card Grid) -->
+      <section class="panel" id="analyticsSection">
+        <h2>Analytics</h2>
+        <div class="stats-grid">
+          <article class="card">
+            <h3>Total Units in Stock</h3>
+            <p id="totalUnits">0</p>
+          </article>
+          <article class="card">
+            <h3>Average Price</h3>
+            <p id="avgPrice">Rs 0</p>
+          </article>
+          <article class="card">
+            <h3>Highest Stock Item</h3>
+            <p id="topMedicine">-</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="searching.js" defer></script>
+  <script src="sorting.js" defer></script>
+  <script src="auth.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+﻿---------------------------------
+DSA Topics Not Implemented
+---------------------------------
+
+CO1 – Fundamental Algorithms (Not implemented in current project)
+- Introduction to Data Structures
+- Mathematical background
+- Algorithm analysis (formal complexity module)
+- Asymptotic Notations (formal proof/notation module)
+- Selection Sort
+- Insertion Sort
+- Merge Sort
+- Quick Sort
+
+CO2 – Linked Lists
+- Singly Linked List (insert, delete, traverse, reverse, detect cycles)
+- Doubly Linked List (insert, delete, traverse, reverse)
+- Circular Linked List (insert, delete, traverse, reverse)
+
+CO3 – Stack, Queue and Heap
+- Stack using Arrays
+- Stack using Linked List
+- Queue using Arrays
+- Queue using Linked List
+- Circular Queue
+- Priority Queue
+- Dequeue
+- Infix to Postfix
+- Expression Evaluation
+- Max Heap
+- Min Heap
+- Heap Sort
+
+CO4 – Hashing
+- Hash Functions
+- Division Method
+- Mid-square Method
+- Folded Method
+- Multiplication Method
+- Separate Chaining
+- Open Addressing
+- Linear Probing
+- Quadratic Probing
+- Double Hashing
+- Rehashing
+
+---------------------------------
+Implemented DSA Topics in this Project
+---------------------------------
+- Linear Search
+- Binary Search
+- Bubble Sort
+---------------------------------
